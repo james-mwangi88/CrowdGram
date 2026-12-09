@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
+import android.net.wifi.WpsInfo
 import android.net.wifi.p2p.WifiP2pConfig
 import android.net.wifi.p2p.WifiP2pDevice
 import android.net.wifi.p2p.WifiP2pInfo
@@ -147,7 +148,7 @@ class WifiDirectManager(context: Context) {
 
         val config = WifiP2pConfig().apply {
             deviceAddress = device.deviceAddress
-            wps.setup = WifiP2pConfig.WPS_PBC
+            wps.setup = WpsInfo.PBC
         }
 
         wifiManager.connect(wifiChannel, config, object : WifiP2pManager.ActionListener {
